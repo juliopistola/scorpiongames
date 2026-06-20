@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scorpion Games</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#050505,#120000,#250000);
+font-family:Arial;
+color:white;
+overflow:hidden;
+}
+
+.caixa{
+text-align:center;
+background:rgba(0,0,0,0.6);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 25px #ff003c;
+width:90%;
+max-width:400px;
+}
+
+h1{
+margin:0;
+color:#ff003c;
+text-shadow:0 0 10px #ff003c;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:15px;
+border:2px solid #ff003c;
+border-radius:10px;
+background:#111;
+color:white;
+text-align:center;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#ff003c;
+color:white;
+font-weight:bold;
+box-shadow:0 0 15px #ff003c;
+}
+
+#resultado{display:none;}
+
+#erro{
+margin-top:10px;
+color:#ff7777;
+}
+
+.codigo{
+margin:20px 0;
+font-size:28px;
+color:#ff003c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="caixa" id="login">
+<h1>Scorpion Games</h1>
+
+<input type="password" id="senha" placeholder="Digite a senha">
+
+<button onclick="entrar()">Entrar</button>
+
+<div id="erro"></div>
+</div>
+
+<div class="caixa" id="resultado">
+<h1>Parabéns!</h1>
+
+<p>Você ganhou o código do Coelhão de Chocolate</p>
+
+<div class="codigo" id="codigo"></div>
+
+<button onclick="copiar()">Copiar código</button>
+
+<br><br>
+
+<a href="https://scorpiongames.vercel.app">
+<button>Entrar no site</button>
+</a>
+
+</div>
+
+<script>
+function gerarCodigo(){
+return "SCP-" + Math.floor(Math.random()*999999);
+}
+
+function copiar(){
+navigator.clipboard.writeText(
+document.getElementById("codigo").innerText
+);
+alert("Copiado!");
+}
+
+function falar(texto){
+window.speechSynthesis.cancel();
+
+const msg = new SpeechSynthesisUtterance(texto);
+msg.lang = "pt-BR";
+speechSynthesis.speak(msg);
+}
+
+function entrar(){
+const senha=document.getElementById("senha").value;
+
+if(senha==="meta100subs"){
+document.getElementById("login").style.display="none";
+document.getElementById("resultado").style.display="block";
+
+document.getElementById("codigo").innerText=gerarCodigo();
+
+falar("Parabéns você ganhou o código");
+}
+else{
+document.getElementById("erro").innerText="Código incorreto tente novamente";
+falar("Código incorreto tente novamente");
+}
+}
+</script>
+
+</body>
+</html>
